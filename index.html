@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tavla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="side left">
+      <div class="pl" id="pl0">
+        <div class="ava"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f3b23c"/><circle cx="50" cy="56" r="25" fill="#f6d2b0"/><path d="M24 50c0-20 12-30 26-30s26 10 26 30c-5-8-12-12-26-12s-21 4-26 12z" fill="#2b1a10"/><circle cx="41" cy="58" r="2.6" fill="#3a2414"/><circle cx="59" cy="58" r="2.6" fill="#3a2414"/><path d="M43 68q7 5 14 0" stroke="#a5603c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M18 100c4-16 16-22 32-22s28 6 32 22z" fill="#c43c2c"/></svg></div>
+        <div class="name">1. OYUNCU</div>
+      </div>
+      <div class="stat">
+        <div class="row"><span class="dot w"></span>PİP <b id="pip0">167</b></div>
+        <div class="row sc">★ SKOR <b id="sc0">0</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <div class="mode">2 OYUNCU</div>
+      <button id="bNew" title="Yeni oyun"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v5h-5" /></svg></button>
+      <button id="bUndo" title="Geri al"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg></button>
+      <button id="bSnd" title="Ses"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" /><path id="sndWave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" /></svg></button>
+    </div>
+    <div class="side right">
+      <div class="stat">
+        <div class="row"><span class="dot b"></span>PİP <b id="pip1">167</b></div>
+        <div class="row sc">★ SKOR <b id="sc1">0</b></div>
+      </div>
+      <div class="pl" id="pl1">
+        <div class="ava"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f0ddc4"/><circle cx="50" cy="56" r="25" fill="#f3cfae"/><path d="M23 56c-2-26 12-38 28-38 18 0 30 12 26 36-4-10-8-16-14-18-8 6-24 6-34 4-3 4-5 10-6 16z" fill="#3b2418"/><circle cx="41" cy="59" r="2.6" fill="#3a2414"/><circle cx="59" cy="59" r="2.6" fill="#3a2414"/><path d="M44 69q6 4 12 0" stroke="#a5603c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M18 100c4-16 16-22 32-22s28 6 32 22z" fill="#45566e"/></svg></div>
+        <div class="name">2. OYUNCU</div>
+      </div>
+    </div>
+  </header>
+  <div class="boardwrap"><svg id="board" viewBox="0 0 1060 800" preserveAspectRatio="xMidYMid meet"></svg></div>
+</div>
+<div id="modal" class="modal hidden"><div class="card"><div id="mTitle"></div><div id="mText"></div><div class="btns" id="mBtns"></div></div></div>
+<script src="engine.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 30%,#5a2e16 0%,#3a1c0c 60%,#2a1307 100%);font-family:'Oswald',Impact,sans-serif;color:#f3e2c4;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overflow-x:hidden}
+#app{max-width:1120px;margin:0 auto;padding:12px 12px 20px;display:flex;flex-direction:column;gap:10px;min-height:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.side{display:flex;align-items:center;gap:10px}
+.pl{display:flex;flex-direction:column;align-items:center;position:relative;transition:filter .3s}
+.ava{width:78px;height:78px;border-radius:50%;border:4px solid #c98a3c;background:#2a1307;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.5);transition:box-shadow .3s,border-color .3s}
+.ava svg{width:100%;height:100%;display:block}
+.name{margin-top:-14px;background:linear-gradient(#6b3518,#4a230e);border:2px solid #b07434;border-radius:8px;padding:2px 10px;font-size:17px;letter-spacing:.5px;white-space:nowrap;z-index:1}
+.pl.active .ava{border-color:#ffd25a;box-shadow:0 0 0 3px rgba(255,210,90,.35),0 0 26px rgba(255,190,60,.8)}
+.pl.idle{filter:brightness(.75)}
+.stat{background:linear-gradient(#4d250f,#3a1a09);border:2px solid #6e3a1a;border-radius:10px;padding:6px 10px;min-width:104px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.stat .row{display:flex;align-items:center;gap:6px;font-size:13px;color:#d8b58a;letter-spacing:.5px}
+.stat .row b{margin-left:auto;font-size:24px;color:#fff3dc;font-weight:600;line-height:1.1}
+.stat .row.sc{border-top:2px dashed #6e3a1a;margin-top:3px;padding-top:2px}
+.stat .row.sc b{color:#ffcf5a}
+.dot{width:13px;height:13px;border-radius:50%;display:inline-block;border:1px solid #000}
+.dot.w{background:radial-gradient(circle at 35% 35%,#fff,#cfcfcf)}
+.dot.b{background:radial-gradient(circle at 35% 35%,#555,#0a0a0a);border-color:#777}
+.ctrl{display:flex;align-items:center;gap:8px}
+.mode{background:linear-gradient(#6b3518,#4a230e);border:2px solid #8a4e22;border-radius:14px;padding:10px 16px;font-size:20px;letter-spacing:1px;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.ctrl button{width:54px;height:54px;border-radius:12px;border:2px solid #8a4e22;background:linear-gradient(#7a3d1c,#55270f);color:#f3c79a;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 8px rgba(0,0,0,.4);transition:transform .1s,opacity .2s}
+.ctrl button:active{transform:translateY(2px)}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.ctrl button svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ctrl button.off #sndWave{display:none}
+.boardwrap{width:100%}
+#board{width:100%;height:auto;max-height:calc(100vh - 120px);display:block;margin:0 auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
+#board .hit{cursor:pointer}
+.pulse{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:.95}}
+.glowbtn{cursor:pointer}
+.glowbtn:hover rect.face{filter:brightness(1.07)}
+.modal{position:fixed;inset:0;background:rgba(15,6,2,.6);display:grid;place-items:center;z-index:10;backdrop-filter:blur(2px)}
+.modal.hidden{display:none}
+.card{background:linear-gradient(#6b3518,#43200c);border:3px solid #c98a3c;border-radius:18px;padding:26px 30px;min-width:280px;max-width:90vw;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#mTitle{font-size:34px;color:#ffd25a;letter-spacing:1px}
+#mText{font-size:18px;margin:8px 0 18px;color:#f3e2c4}
+.btns{display:flex;gap:10px;justify-content:center}
+.btns button{font-family:inherit;font-size:20px;font-weight:600;padding:10px 22px;border-radius:12px;cursor:pointer;border:2px solid #b8741a;background:linear-gradient(#ffd06a,#e9a02a);color:#3a1d08}
+.btns button.sec{background:linear-gradient(#7a3d1c,#55270f);color:#f3c79a;border-color:#8a4e22}
+@media (max-width:760px){
+  #app{padding:8px 6px}
+  .ava{width:52px;height:52px;border-width:3px}
+  .name{font-size:12px;padding:1px 6px;margin-top:-10px}
+  .stat{min-width:70px;padding:4px 6px}
+  .stat .row{font-size:10px;gap:3px}
+  .stat .row b{font-size:17px}
+  .mode{display:none}
+  .ctrl{gap:5px}
+  .ctrl button{width:38px;height:38px;border-radius:9px}
+  .ctrl button svg{width:20px;height:20px}
+  .side{gap:5px}
+}
+@media (max-width:440px){.stat{display:none}}
